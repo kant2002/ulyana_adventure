@@ -12,6 +12,8 @@
       tileSize: { attribute: 'tile-size', type: 'Number' },
       playerX: { attribute: 'player-x', type: 'Number' },
       playerY: { attribute: 'player-y', type: 'Number' },
+      manNpcX: { attribute: 'man-npc-x', type: 'Number' },
+      manNpcY: { attribute: 'man-npc-y', type: 'Number' },
       direction: { type: 'String' },
       walking: { type: 'Boolean' },
     },
@@ -30,6 +32,8 @@
     tileSize?: number
     playerX?: number
     playerY?: number
+    manNpcX?: number
+    manNpcY?: number
     direction?: 'left' | 'right'
     walking?: boolean
   }
@@ -45,6 +49,8 @@
     tileSize = 64,
     playerX = 0,
     playerY = 0,
+    manNpcX = 0,
+    manNpcY = 0,
     direction = 'left',
     walking = false,
   }: Props = $props()
@@ -71,6 +77,11 @@
   style:--rows={rows}
   style:--tile-size={`${normalizedTileSize}px`}
 >
+  <man-npc
+    x={manNpcX - firstX}
+    y={manNpcY - firstY}
+    tile-size={normalizedTileSize}
+  ></man-npc>
   <game-persona
     x={playerX - firstX}
     y={playerY - firstY}

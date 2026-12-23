@@ -57,6 +57,7 @@
   let playerY = 8
   let playerDirection: 'left' | 'right' = 'left'
   let playerWalking = false
+  const manNpc = { x: 12, y: 15 }
   let walkingTimer: ReturnType<typeof setTimeout> | undefined
   let headerElement: HTMLElement
   let footerElement: HTMLElement
@@ -132,7 +133,8 @@
       (impassableTerrainCodes.has(nextTerrainCode) &&
         !boatUnderPlayer &&
         !boatAtDestination) ||
-      isPositionBlockedByStructure(nextX, nextY)
+      isPositionBlockedByStructure(nextX, nextY) ||
+      (nextX === manNpc.x && nextY === manNpc.y)
     ) {
       playerWalking = false
       return
@@ -226,6 +228,8 @@
           tile-size={tileSize}
           player-x={playerX}
           player-y={playerY}
+          man-npc-x={manNpc.x}
+          man-npc-y={manNpc.y}
           direction={playerDirection}
           walking={playerWalking}
         ></personas-layer>

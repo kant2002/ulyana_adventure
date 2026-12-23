@@ -4,6 +4,7 @@ import './lib/TerrainMap.svelte'
 import './lib/Structure.svelte'
 import './lib/StructuresLayer.svelte'
 import './lib/Persona.svelte'
+import './lib/ManNpc.svelte'
 import './lib/PersonasLayer.svelte'
 import App from './App.svelte'
 
