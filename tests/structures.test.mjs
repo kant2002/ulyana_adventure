@@ -31,6 +31,17 @@ test('impassable structures block their whole footprint and not adjacent cells',
   }
 })
 
+test('signs block their cell and expose their message only there', () => {
+  globalThis.globalStructures = []
+  structures.createSign(3, 8, 'Hello')
+  structures.createSign(4, 8, 'Bye')
+
+  assert.equal(structures.isPositionBlockedByStructure(3, 8), true)
+  assert.equal(structures.getSignMessage(3, 8), 'Hello')
+  assert.equal(structures.getSignMessage(4, 8), 'Bye')
+  assert.equal(structures.getSignMessage(3, 7), undefined)
+})
+
 test('passable and unspecified structures do not block unless another structure overlaps', () => {
   globalThis.globalStructures = []
   const house = structures.createStructure('house', 5, 5)

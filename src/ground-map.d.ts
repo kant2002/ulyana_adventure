@@ -8,6 +8,7 @@ declare global {
     x: number,
     y: number,
     alternativeCode?: string,
+    message?: string,
   ): import('./lib/structures').StructureInstance | undefined
 }
 

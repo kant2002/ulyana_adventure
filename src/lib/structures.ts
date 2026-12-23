@@ -14,6 +14,7 @@ export interface StructureInstance {
   x: number
   y: number
   alternativeCode?: string
+  message?: string
   id: string
 }
 
@@ -77,6 +78,7 @@ export const structureSizes: StructurePrototypeParameters[] = [
   { code: 'shop-notiles', width: 4, height: 3, passable: false },
   { code: 'shop-snowy', width: 4, height: 4, passable: false },
   { code: 'shop-snowy-notiles', width: 4, height: 3, passable: false },
+  { code: 'sign', width: 1, height: 1, passable: false },
   { code: 'station', width: 3, height: 5, passable: false },
   { code: 'station-notiles', width: 3, height: 4, passable: false },
   { code: 'station-snowy', width: 3, height: 5, passable: false },
@@ -246,11 +248,18 @@ export const isPositionBlockedByStructure = (x: number, y: number): boolean =>
       y < structure.y + definition.size.height
   })
 
+export const getSignMessage = (x: number, y: number): string | undefined =>
+  (globalThis.globalStructures ?? []).find(
+    (structure) =>
+      structure.code === 'sign' && structure.x === x && structure.y === y,
+  )?.message
+
 export const createStructure = (
   code: string,
   x: number,
   y: number,
   alternativeCode?: string,
+  message?: string,
 ): StructureInstance | undefined => {
   const normalizedCode = normalizeCode(code)
   const structures = globalThis.structures ?? describeStructures()
@@ -262,6 +271,7 @@ export const createStructure = (
     x: Math.floor(x),
     y: Math.floor(y),
     alternativeCode,
+    message,
   }
 
   globalThis.globalStructures = [
@@ -276,6 +286,9 @@ export const createStructure = (
 
   return structure
 }
+
+export const createSign = (x: number, y: number, message: string) =>
+  createStructure('sign', x, y, undefined, message)
 
 export const removeStructure = (id: string) => {
   globalThis.globalStructures = (globalThis.globalStructures ?? [])

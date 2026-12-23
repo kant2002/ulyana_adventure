@@ -2,8 +2,10 @@
   import { onMount } from 'svelte'
   import mapText from '../assets/scenarios/map.txt?raw'
   import {
+    createSign,
     createStructure,
     describeStructures,
+    getSignMessage,
     isPositionBlockedByStructure,
     moveStructure,
   } from './lib/structures'
@@ -30,6 +32,22 @@
     createStructure('anvil', x + 2, y + 3)
   }
 
+  function createAppleTreeForest(x: number, y: number, size: number) {
+    for (let i = 0; i < size; i++) {
+      for (let j = 0; j < size; j++) {
+        createStructure('appletree', x + i, y + j)
+      }
+    }
+  }
+
+  function createStonePineForest(x: number, y: number, size: number) {
+    for (let i = 0; i < size; i++) {
+      for (let j = 0; j < size; j++) {
+        createStructure('stone pine', x + i, y + j)
+      }
+    }
+  }
+
   if ((globalThis.globalStructures?.length ?? 0) === 0) {
     createStructure('appletree', 4, 6)
     createStructure('house', 5, 5)
@@ -46,6 +64,22 @@
     createWindmillAndField(2, 17)
     createStructure('boat', 60, 2)
     createStructure('boat', 4, 5)
+
+    createSign(
+      3,
+      8,
+      'Добро пожаловать! К югу — мельница и поле, к юго-востоку — мастерская. Тайные приключения ждут тебя на востоке.',
+    )
+    createSign(
+      3,
+      28,
+      'На юге от мельницы простирается лес.',
+    )
+
+    createAppleTreeForest(0, 32, 12)
+    createAppleTreeForest(12, 32, 12)
+    createStonePineForest(24, 33, 11)
+    createStonePineForest(35, 34, 10)
   }
 
   let width = 12
@@ -59,6 +93,7 @@
   let playerWalking = false
   const manNpc = { x: 12, y: 15 }
   let walkingTimer: ReturnType<typeof setTimeout> | undefined
+  let signMessage: string | undefined
   let headerElement: HTMLElement
   let footerElement: HTMLElement
   const impassableTerrainCodes = new Set(['w', 'o', 'd'])
@@ -127,6 +162,8 @@
         structure.x === nextX &&
         structure.y === nextY,
     )
+
+    signMessage = getSignMessage(nextX, nextY)
 
     clearTimeout(walkingTimer)
     if (
@@ -233,6 +270,11 @@
           direction={playerDirection}
           walking={playerWalking}
         ></personas-layer>
+        <div class="sign-message" role="status">
+          {#if signMessage}
+            <p>{signMessage}</p>
+          {/if}
+        </div>
       </div>
     </div>
 
@@ -313,6 +355,29 @@
     position: absolute;
     z-index: 2;
     inset: 0;
+  }
+
+  .sign-message {
+    position: absolute;
+    z-index: 3;
+    inset: auto 8px 8px;
+    display: grid;
+    justify-items: center;
+    pointer-events: none;
+  }
+
+  .sign-message p {
+    max-width: 480px;
+    margin: 0;
+    padding: 10px 16px;
+    border: 2px solid #78350f;
+    border-radius: 6px;
+    background: #fef3c7;
+    color: #451a03;
+    line-height: 1.4;
+    text-align: center;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
   }
 
   footer {
